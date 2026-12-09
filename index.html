@@ -471,6 +471,26 @@ h1,h2,h3{font-stretch:108%}
 .dahil-list svg{flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:#e7f6ee;color:#1d9e55}
 @media (max-width:900px){.dahil .wrap{grid-template-columns:1fr}}
 .card-biz,.panel{border-radius:12px}
+
+/* ferahlık ve güven bandı (rev.2) */
+body{line-height:1.7}
+.head p,.trust-hd>p:last-child{max-width:62ch}
+.facts{background:#fff;border-bottom:1px solid var(--rule);padding:clamp(28px,4vw,44px) 0}
+.facts-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.facts-row li{border-left:3px solid var(--red);padding:4px 0 4px 18px}
+.facts-row b{display:block;font-family:var(--f-h);font-stretch:118%;font-weight:850;font-size:clamp(1.5rem,1.1rem + 1.2vw,2.2rem);color:var(--navy);line-height:1.1}
+.facts-row span{display:block;color:var(--mute);font-size:.98rem;margin-top:4px}
+.facts-note{margin-top:clamp(18px,2.5vw,26px);color:var(--mute);font-size:.93rem}
+@media (max-width:860px){.facts-row{grid-template-columns:1fr 1fr;row-gap:22px}}
+.soft{background:#f3efe6;color:var(--ink)}
+.soft .head p{color:var(--mute)}
+.soft h2{color:var(--navy)}
+.soft .kurum{color:var(--mute)}.soft .kurum b{color:var(--navy)}
+.soft .panel.gov{background:#fff;border:1px solid var(--rule)}
+.trust-grid{gap:24px}
+.trust-grid li{padding:32px}
+.svc-row{padding:28px 0}
+@media (max-width:600px){.trust-grid{gap:14px}.trust-grid li{padding:20px}}
 </style>
 </head>
 <body>
@@ -573,7 +593,69 @@ h1,h2,h3{font-stretch:108%}
   </div>
 </section>
 
+<section class="facts" aria-label="Kısaca Doğuş Kargo"><div class="wrap"><ul class="facts-row">
+<li><b>2013</b><span>yılından beri aynı ustalar</span></li>
+<li><b>81 il</b><span>başta İstanbul, Türkiye geneli</span></li>
+<li><b>Sigortalı</b><span>eşya yola çıkmadan poliçe</span></li>
+<li><b>Kamu &amp; lojman</b><span>banka, hastane, okul, askeri lojman</span></li>
+</ul><p class="facts-note">Merkez ofis: Yeni Mah. Yeşilbağ Sok. No:40 D:3 Kartal / İstanbul · Fiyat ekspertizden sonra yazılı verilir.</p></div></section>
+
 <section class="trust" aria-labelledby="trh"><div class="wrap"><div class="trust-hd"><p class="eyebrow">Neden Doğuş Kargo</p><h2 id="trh">Eşyanız emin ellerde.</h2><p>Taşınma stresli bir iş. Biz her adımı önceden anlatır, yazıya döker ve sözümüzü tutarız.</p></div><ul class="trust-grid"><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Sigortalı taşıma</b><p>Eşyanız yola çıkmadan sigortalanır. Hasar olursa takibi bizde.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>2013'ten beri</b><p>Kartal merkezli, yılların tecrübesiyle aynı usta kadro.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg></span><div><b>Ücretsiz ekspertiz</b><p>Evinize geliriz ya da görüntülü arayın. Sizi hiçbir şeye bağlamaz.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><b>Yazılı fiyat</b><p>Net fiyat ekspertizden sonra yazılı verilir. Ne ödeyeceğinizi baştan bilirsiniz.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><b>Aktarmasız taşıma</b><p>Eşyanız yükleyen araçla ve yükleyen ekiple gider, el değiştirmez.</p></div></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>İstanbul ve 81 il</b><p>Başta İstanbul olmak üzere Türkiye'nin her iline, askeri lojman ve kamu kurumları dahil.</p></div></li></ul></div></section>
+<section class="sec guard kraft" id="guvence" aria-labelledby="gh">
+  <div class="wrap">
+    <div class="txt">
+      <h2 id="gh" data-split>Sigorta taşınma gününden önce yapılır.</h2>
+      <p>Ekspertizde eşyalarınızı tek tek kayda geçiriyoruz. Araç kapıya gelmeden sigorta başlar. Yolda bir şey kırılırsa sizi sigorta şirketiyle uğraştırmayız, hasarı biz takip ederiz.</p>
+    </div>
+    <div class="senet" id="senet">
+      <h3>Taşıma güvencesi</h3>
+      <ul>
+        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Yola çıkmadan sigorta</b><span>Eşyalar taşıma başlamadan sigorta kapsamına alınır.</span></div></li>
+        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Ekspertiz kaydı</b><span>Ne taşındığı yazılı, sonradan tartışma çıkmaz.</span></div></li>
+        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Paketleme bizden</b><span>Kırılacaklar balonlu naylon ve koliyle sarılır.</span></div></li>
+        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Hasarda muhatap biz</b><span>Olası hasarın takibini firma üstlenir.</span></div></li>
+        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Kurum evrakına dokunulmaz</b><span>Arşiv koliler etiketlenir, kayıtla teslim edilir.</span></div></li>
+      </ul>
+      <div class="imza"><span>Doğuş Kargo<br>Kemal Süyüncü</span><svg viewBox="0 0 150 50" aria-hidden="true"><path id="imza" d="M4 36 C 18 6, 26 6, 28 30 S 40 44, 52 20 C 58 8, 64 40, 74 28 S 92 10, 98 30 C 102 40, 112 18, 120 24 S 138 34, 146 16"/></svg></div>
+      <div class="kase" id="kase2" aria-hidden="true">KASE</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="kurumsal" aria-labelledby="kh">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="kh" data-split>Askeri lojman ve kamu binası taşıması.</h2>
+      <p>Takvimi ve kuralı belli işler. Tayin tarihine, lojman teslim gününe ve kurumun mesaisine göre plan yapıyoruz.</p>
+    </div>
+    <div class="corp-grid">
+      <article class="panel mil" data-panel="l">
+        <span class="who">Tayin ve atama</span>
+        <h3>Askeri lojman</h3>
+        <ul>
+          <li><svg><use href="#i-tick"/></svg>Tayin dönemi yoğun geçer; tarih belli olunca öncelikli randevu veriyoruz.</li>
+          <li><svg><use href="#i-tick"/></svg>Lojmanı teslim edeceğiniz güne göre çıkış saatini ayarlıyoruz.</li>
+          <li><svg><use href="#i-tick"/></svg>Lojman girişinde istenen ekip bilgisini önceden veriyoruz.</li>
+          <li><svg><use href="#i-tick"/></svg>Yeni görev yerinize aktarmasız götürüyoruz.</li>
+        </ul>
+        <a class="btn" data-magnetic href="#" data-wa="Merhaba, askeri lojman taşıması için fiyat almak istiyorum. Çıkış: , Tayin yeri: "><svg><use href="#i-wa"/></svg>Lojman taşıması için yazın</a>
+      </article>
+      <article class="panel gov" data-panel="r">
+        <span class="who">Kurum ve ofis</span>
+        <h3>Kamu kurumları</h3>
+        <ul>
+          <li><svg><use href="#i-tick"/></svg>Hizmet durmasın diye hafta sonu ve mesai sonrası çalışıyoruz.</li>
+          <li><svg><use href="#i-tick"/></svg>Arşiv ve dosyalar etiketli kolilerle, kayıtla taşınır.</li>
+          <li><svg><use href="#i-tick"/></svg>Okul ve hastane gibi binalar için ayrı iş planı hazırlanır.</li>
+          <li><svg><use href="#i-tick"/></svg>Kuruma yazılı teklif ve iş takvimi veriyoruz.</li>
+        </ul>
+        <a class="btn btn-red" data-magnetic href="#" data-wa="Merhaba, kurumumuzun taşınması için yazılı teklif istiyoruz. Kurum: "><svg><use href="#i-doc"/></svg>Yazılı teklif isteyin</a>
+      </article>
+    </div>
+    <p class="kurum">Bugüne kadar taşıdıklarımız arasında <b>bankalar, hastaneler ve okullar</b> var.</p>
+  </div>
+</section>
+
 <section class="quote" aria-labelledby="qh">
   <div class="wrap">
     <div class="side">
@@ -666,61 +748,10 @@ h1,h2,h3{font-stretch:108%}
   </div>
 </section>
 
-<section class="sec guard kraft" id="guvence" aria-labelledby="gh">
-  <div class="wrap">
-    <div class="txt">
-      <h2 id="gh" data-split>Sigorta taşınma gününden önce yapılır.</h2>
-      <p>Ekspertizde eşyalarınızı tek tek kayda geçiriyoruz. Araç kapıya gelmeden sigorta başlar. Yolda bir şey kırılırsa sizi sigorta şirketiyle uğraştırmayız, hasarı biz takip ederiz.</p>
-    </div>
-    <div class="senet" id="senet">
-      <h3>Taşıma güvencesi</h3>
-      <ul>
-        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Yola çıkmadan sigorta</b><span>Eşyalar taşıma başlamadan sigorta kapsamına alınır.</span></div></li>
-        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Ekspertiz kaydı</b><span>Ne taşındığı yazılı, sonradan tartışma çıkmaz.</span></div></li>
-        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Paketleme bizden</b><span>Kırılacaklar balonlu naylon ve koliyle sarılır.</span></div></li>
-        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Hasarda muhatap biz</b><span>Olası hasarın takibini firma üstlenir.</span></div></li>
-        <li><span class="box"><svg viewBox="0 0 40 40"><path d="M6 20 L16 31 L36 4"/></svg></span><div><b>Kurum evrakına dokunulmaz</b><span>Arşiv koliler etiketlenir, kayıtla teslim edilir.</span></div></li>
-      </ul>
-      <div class="imza"><span>Doğuş Kargo<br>Kemal Süyüncü</span><svg viewBox="0 0 150 50" aria-hidden="true"><path id="imza" d="M4 36 C 18 6, 26 6, 28 30 S 40 44, 52 20 C 58 8, 64 40, 74 28 S 92 10, 98 30 C 102 40, 112 18, 120 24 S 138 34, 146 16"/></svg></div>
-      <div class="kase" id="kase2" aria-hidden="true">KASE</div>
-    </div>
-  </div>
-</section>
+
 
 <section class="dahil" aria-labelledby="dh"><div class="wrap"><div><p class="eyebrow">Şeffaf hizmet</p><h2 id="dh">Fiyata neler dahil?</h2><p>Teklifimizde ne olduğunu açıkça yazarız. Fiyatı en çok oda sayısı, kat ve mesafe belirler; dış cephe asansörü gerekiyorsa ekspertizde ayrıca belirtilir.</p><a class="btn btn-red" href="#teklif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Ücretsiz fiyat isteyin</a></div><ul class="dahil-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ücretsiz ekspertiz ve yazılı eşya listesi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Taşıma sigortası, yola çıkmadan</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Kırılacakların balonlu naylon ve koliyle paketlenmesi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mobilya söküm ve yeni evde kurulum</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Beyaz eşya bağlantılarının sökülmesi</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>En az 4 kişilik deneyimli ekip, sabah 06.30'da kapıda</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Eşyaların yeni evde istediğiniz odaya yerleştirilmesi</span></li></ul></div></section>
-<section class="sec dark" id="kurumsal" aria-labelledby="kh">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="kh" data-split>Askeri lojman ve kamu binası taşıması.</h2>
-      <p>Takvimi ve kuralı belli işler. Tayin tarihine, lojman teslim gününe ve kurumun mesaisine göre plan yapıyoruz.</p>
-    </div>
-    <div class="corp-grid">
-      <article class="panel mil" data-panel="l">
-        <span class="who">Tayin ve atama</span>
-        <h3>Askeri lojman</h3>
-        <ul>
-          <li><svg><use href="#i-tick"/></svg>Tayin dönemi yoğun geçer; tarih belli olunca öncelikli randevu veriyoruz.</li>
-          <li><svg><use href="#i-tick"/></svg>Lojmanı teslim edeceğiniz güne göre çıkış saatini ayarlıyoruz.</li>
-          <li><svg><use href="#i-tick"/></svg>Lojman girişinde istenen ekip bilgisini önceden veriyoruz.</li>
-          <li><svg><use href="#i-tick"/></svg>Yeni görev yerinize aktarmasız götürüyoruz.</li>
-        </ul>
-        <a class="btn" data-magnetic href="#" data-wa="Merhaba, askeri lojman taşıması için fiyat almak istiyorum. Çıkış: , Tayin yeri: "><svg><use href="#i-wa"/></svg>Lojman taşıması için yazın</a>
-      </article>
-      <article class="panel gov" data-panel="r">
-        <span class="who">Kurum ve ofis</span>
-        <h3>Kamu kurumları</h3>
-        <ul>
-          <li><svg><use href="#i-tick"/></svg>Hizmet durmasın diye hafta sonu ve mesai sonrası çalışıyoruz.</li>
-          <li><svg><use href="#i-tick"/></svg>Arşiv ve dosyalar etiketli kolilerle, kayıtla taşınır.</li>
-          <li><svg><use href="#i-tick"/></svg>Okul ve hastane gibi binalar için ayrı iş planı hazırlanır.</li>
-          <li><svg><use href="#i-tick"/></svg>Kuruma yazılı teklif ve iş takvimi veriyoruz.</li>
-        </ul>
-        <a class="btn btn-red" data-magnetic href="#" data-wa="Merhaba, kurumumuzun taşınması için yazılı teklif istiyoruz. Kurum: "><svg><use href="#i-doc"/></svg>Yazılı teklif isteyin</a>
-      </article>
-    </div>
-    <p class="kurum">Bugüne kadar taşıdıklarımız arasında <b>bankalar, hastaneler ve okullar</b> var.</p>
-  </div>
-</section>
+
 
 <section class="lift" id="asansor" aria-labelledby="ah">
  <div class="stage" id="stage">
@@ -991,16 +1022,11 @@ var SVC=[
  ['Evden eve nakliyat','Bireysel','Paketlemeden kuruluma tek ekip. Eşya yola çıkmadan sigortalanır.','adana-evden-eve-nakliyat.webp'],
  ['Askeri lojman taşıması','Lojman','Tayin tarihine ve lojman teslim gününe göre plan.','adana-sehirler-arasi-tasimacilik.webp'],
  ['Kamu kurumu taşıması','Kurum','Mesai sonrası çalışma, etiketli arşiv, yazılı teklif.','adana-banka-tasima.webp'],
+ ['Şehirler arası','Bireysel','Başta İstanbul olmak üzere 81 ile aktarmasız.','adana-sehirler-arasi-tasimacilik.webp'],
  ['Asansörlü taşıma','Bireysel','18. kata kadar balkondan. İnşaat malzemesi için de kiralanır.','adana-asansorlu-nakliyat.webp'],
- ['Şehirler arası','Bireysel','İstanbul\'dan 81 ile aktarmasız.','adana-sehirler-arasi-tasimacilik.webp'],
- ['Şehir içi','Bireysel','İki yaka arasında aynı gün taşıma.','adana-sehir-ici-nakliyat.webp'],
  ['Ofis ve büro','Kurum','Bilgisayar ve dosyalar etiketlenir, iş akışı durmaz.','adana-ofis-buro-tasima.webp'],
- ['Okul ve dershane','Kurum','Sıra ve masalar tatil dönemine göre taşınır.','adana-dershane-okul-tasima.webp'],
- ['Hastane','Kurum','Hassas cihazlar ayrı paketlenir, hizmet aksamaz.','adana-hastane-tasima.webp'],
- ['Banka','Kurum','Belge ve ekipman kayıtla taşınır.','adana-banka-tasima.webp'],
- ['Fabrika','Kurum','Makine ve stok, üretim duruşu kısa tutularak.','adana-fabrika-tasima.webp'],
- ['Fuar','Kurum','Stant malzemesi fuar takvimine göre alanda olur.','adana-fuar-tasima.webp'],
- ['Villa','Bireysel','Geniş ekip, değerli eşyaya ek koruma.','adana-villa-tasima.webp']
+ ['Okul, hastane, banka','Kurum','Hassas cihaz ve belgeler ayrı paketlenir, kayıtla taşınır.','adana-hastane-tasima.webp'],
+ ['Villa ve fabrika','Bireysel / Kurum','Geniş ekip, değerli eşya ve makineye ek koruma.','adana-villa-tasima.webp']
 ];
 (function(){var w=document.getElementById('svc');
 SVC.forEach(function(s){var a=document.createElement('a');a.className='svc-row';a.href=wa('Merhaba, "'+s[0]+'" için fiyat almak istiyorum.');a.target='_blank';a.rel='noopener';
