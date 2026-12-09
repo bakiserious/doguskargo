@@ -668,7 +668,7 @@ body{line-height:1.7}
   <div class="wrap">
     <div class="side">
       <h2 id="qh" data-split>Fiyat için önce eşyanızı görelim.</h2>
-      <p>Formu doldurun, bilgiler WhatsApp mesajı olarak hazırlansın. Gönder'e basınca bize ulaşır, aynı gün dönüyoruz.</p>
+      <p>Formu doldurun; talebiniz PDF form olarak e-postamıza düşer, WhatsApp'tan da bize ulaşır. Aynı gün dönüyoruz.</p>
       <ul>
         <li><svg><use href="#i-tick"/></svg>Ekspertiz ücretsiz, evde ya da görüntülü arama ile</li>
         <li><svg><use href="#i-tick"/></svg>Net fiyat ekspertizden sonra yazılı verilir</li>
@@ -715,6 +715,7 @@ body{line-height:1.7}
             <div class="fld"><label for="q-date">Tarih</label><input id="q-date" name="date" type="date"></div>
             <div class="fld"><label for="q-name">Adınız</label><input id="q-name" name="name" autocomplete="name" placeholder="Ad Soyad" required><span class="err"></span></div>
           </div>
+          <div class="fld"><label for="q-tel">Telefonunuz</label><input id="q-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required><span class="err"></span></div>
           <div class="fld"><span class="lbl">Ekspertiz nasıl olsun?</span>
             <div class="opts" style="grid-template-columns:1fr 1fr">
               <label class="opt"><input type="radio" name="eks" value="Evime gelin" checked><span>Evime gelin</span></label>
@@ -724,7 +725,8 @@ body{line-height:1.7}
         </div>
         <div class="qq-done" id="qqdone" role="status">
           <div class="kase" id="kase3" style="position:relative;width:150px;height:150px;margin:0 0 8px"></div><h3 style="font-size:2rem;color:var(--red)">Mesajınız hazır</h3>
-          <p style="margin-top:8px;color:var(--mute)">WhatsApp açıldıysa Gönder'e basmanız yeterli. Açılmadıysa bizi arayın: <a href="tel:+905387746750"><b>0538 774 67 50</b></a></p>
+          <p style="margin-top:8px;color:var(--mute)" id="qqmsg">Formunuz PDF olarak hazırlandı ve e-postamıza iletildi. WhatsApp açıldıysa Gönder'e basmanız yeterli. Açılmadıysa bizi arayın: <a href="tel:+905387746750"><b>0538 774 67 50</b></a></p>
+          <p style="margin-top:10px"><a href="#" id="qqpdf" class="btn back" hidden>PDF'i indir</a></p>
         </div>
         <div class="qq-nav">
           <button type="button" class="btn back" id="qqback" hidden>Geri</button>
@@ -1050,9 +1052,11 @@ bk.onclick=function(){show(cur-1)};
 f.addEventListener('submit',function(e){e.preventDefault();
  if(cur===2&&!check(['from','to']))return;
  if(cur<4){show(cur+1);return}
- if(!check(['name']))return;
- var t='Merhaba, taşınma için teklif istiyorum.\nTür: '+f.tur.value+'\nNereden: '+f.from.value.trim()+'\nNereye: '+f.to.value.trim()+'\nEv tipi: '+f.oda.value+'\nKat: '+f.kat.value+' (bina asansörü: '+f.el.value+')'+(f.date.value?'\nTarih: '+f.date.value.split('-').reverse().join('.'):'')+'\nEkspertiz: '+f.eks.value+'\nAd: '+f.name.value.trim();
- openWa(t);steps.forEach(function(s){s.classList.remove('on')});done.classList.add('on');nx.hidden=true;bk.hidden=true;});
+ if(!check(['name','tel']))return;
+ var no='DK-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*9000)+1000);
+ var rows=[['Talep no',no],['Taşınacak',f.tur.value],['Nereden',f.from.value.trim()],['Nereye',f.to.value.trim()],['Ev tipi',f.oda.value],['Kat',f.kat.value+' (bina asansörü: '+f.el.value+')'],['Tarih',f.date.value?f.date.value.split('-').reverse().join('.'):'Belirtilmedi'],['Ekspertiz',f.eks.value],['Ad Soyad',f.name.value.trim()],['Telefon',f.tel.value.trim()]];
+ var t='Merhaba, taşınma için teklif istiyorum.\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+'\n(PDF formu e-postanıza iletildi.)';
+ openWa(t);DKPDF(rows,no);steps.forEach(function(s){s.classList.remove('on')});done.classList.add('on');nx.hidden=true;bk.hidden=true;});
 })();
 
 (function(){var g=document.getElementById('kasaBoxes');if(!g)return;var NS='http://www.w3.org/2000/svg',bx=[];
@@ -1115,6 +1119,36 @@ lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('op
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')open(idx-1);if(e.key==='ArrowRight')open(idx+1)});})();
 
 document.getElementById('mapbtn').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.google.com/maps?q=Yeni+Mahallesi+Ye%C5%9Filba%C4%9F+Sokak+No:40+Kartal+%C4%B0stanbul&output=embed';f.title='Doğuş Kargo konumu';f.loading='lazy';this.replaceWith(f);});
+</script>
+
+<script>
+/* Taşıma formu -> PDF (WhatsApp paylaşımı + e-posta eki) */
+var DK_MAIL='info@doguskargo.com';
+function DKload(src){return new Promise(function(ok,no){var e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+function DKcanvas(rows,no){var W=1240,H=1754,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ var F=getComputedStyle(document.body).fontFamily||'sans-serif';
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0f1b3d';x.fillRect(0,0,W,210);x.fillStyle='#d7261e';x.fillRect(0,210,W,14);
+ x.fillStyle='#fff';x.font='800 64px '+F;x.fillText('DOĞUŞ KARGO',90,115);x.font='400 28px '+F;x.fillText('Asansörlü nakliyat · Kartal / İstanbul · 0538 774 67 50',90,165);
+ x.fillStyle='#0f1b3d';x.font='800 50px '+F;x.fillText('Taşıma Talep Formu',90,330);
+ x.fillStyle='#6b7280';x.font='400 26px '+F;var now=new Date();x.fillText('Tarih: '+now.toLocaleDateString('tr-TR')+' '+now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'   ·   Kaynak: web sitesi',90,380);
+ var y=460;rows.forEach(function(r,i){if(i%2===0){x.fillStyle='#f5f2ea';x.fillRect(80,y-52,W-160,84)}x.fillStyle='#6b7280';x.font='600 28px '+F;x.fillText(r[0],110,y);x.fillStyle='#0f1b3d';x.font='700 32px '+F;var v=String(r[1]);while(x.measureText(v).width>W-560&&v.length>4)v=v.slice(0,-2);x.fillText(v,450,y);y+=84});
+ y+=40;x.strokeStyle='#d7261e';x.lineWidth=3;x.beginPath();x.moveTo(90,y);x.lineTo(W-90,y);x.stroke();
+ x.fillStyle='#374151';x.font='400 26px '+F;['Ekspertiz ücretsizdir. Net fiyat ekspertizden sonra yazılı olarak verilir.','Eşya yola çıkmadan sigortalanır.','Merkez: Yeni Mah. Yeşilbağ Sok. No:40 D:3 Kartal / İstanbul'].forEach(function(l,i){x.fillText(l,90,y+60+i*44)});
+ x.fillStyle='#d7261e';x.font='800 30px '+F;x.fillText(no,W-90-x.measureText(no).width,330);return c}
+function DKmail(file,rows,no){try{var fr=document.getElementById('dkmailfr');if(!fr){fr=document.createElement('iframe');fr.name='dkmailfr';fr.id='dkmailfr';fr.hidden=true;document.body.appendChild(fr)}
+ var fm=document.createElement('form');fm.method='POST';fm.action='https://formsubmit.co/'+DK_MAIL;fm.enctype='multipart/form-data';fm.target='dkmailfr';fm.hidden=true;
+ function add(n,v){var i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;fm.appendChild(i)}
+ add('_subject','Yeni taşıma talebi '+no+' - '+rows[8][1]);add('_template','table');add('_captcha','false');rows.forEach(function(r){add(r[0],r[1])});
+ var fi=document.createElement('input');fi.type='file';fi.name='attachment';var dt=new DataTransfer();dt.items.add(file);fi.files=dt.files;fm.appendChild(fi);
+ document.body.appendChild(fm);fm.submit();setTimeout(function(){fm.remove()},4000)}catch(e){}}
+function DKPDF(rows,no){var btn=document.getElementById('qqpdf');
+ DKload('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js').then(function(){
+  var c=DKcanvas(rows,no),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
+  var blob=pdf.output('blob'),name='Dogus-Kargo-Tasima-Formu-'+no+'.pdf',file=new File([blob],name,{type:'application/pdf'}),url=URL.createObjectURL(blob);
+  btn.href=url;btn.download=name;btn.hidden=false;
+  DKmail(file,rows,no);
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){btn.textContent='PDF\'i WhatsApp ile paylaş';btn.onclick=function(e){e.preventDefault();navigator.share({files:[file],title:'Taşıma formu '+no}).catch(function(){})}}
+ }).catch(function(){});}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
