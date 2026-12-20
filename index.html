@@ -122,7 +122,7 @@ p{margin:0}
 .mini{display:flex;flex-wrap:wrap;gap:12px 28px;margin:30px 0 0}
 .mini div{border-left:3px solid var(--red);padding-left:12px}
 .mini dt{font-size:.82rem;font-weight:700;color:#5a4a2c}.mini dd{margin:0;font-weight:800;color:var(--navy)}
-.stage3d{position:relative;height:calc(var(--w) * 1.25);display:grid;place-items:center;perspective:1500px;perspective-origin:50% 30%;--w:min(420px,74vw);--h:calc(var(--w) * .74);--d:calc(var(--w) * .62)}
+.stage3d{position:relative;height:calc(var(--w) * 1.25);overflow:hidden;contain:paint;display:grid;place-items:center;perspective:1500px;perspective-origin:50% 30%;--w:min(420px,74vw);--h:calc(var(--w) * .74);--d:calc(var(--w) * .62)}
 .shadow3d{position:absolute;left:50%;bottom:6%;width:calc(var(--w) * 1.35);height:calc(var(--w) * .28);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(58,38,12,.55),rgba(58,38,12,0));pointer-events:none}
 .scrollw,.tilt{transform-style:preserve-3d}
 .tilt{will-change:transform}
@@ -1227,7 +1227,7 @@ try{
  gsap.set(box,{'--fa':'-38deg','--fb':'38deg','--t':0,'--t2':0});
  var hero=gsap.timeline({delay:.2});
  hero.from('#heroTape',{scaleX:0,transformOrigin:'0 50%',duration:1,ease:'expo.inOut'})
-     .from(sw,{y:function(){return -innerHeight*.75},rotationZ:-10,rotationY:-40,duration:1.05,ease:'power3.in'},.1)
+     .from(tilt,{y:-140,rotationZ:-8,autoAlpha:0,duration:.9,ease:'power3.in'},.1)
      .from(shd,{scale:.25,autoAlpha:0,duration:1.05,ease:'power3.in'},.1)
      .to(tilt,{scaleY:.92,scaleX:1.05,duration:.11,ease:'power2.out'})
      .to(tilt,{scaleY:1,scaleX:1,duration:.7,ease:'expo.out'})
@@ -1242,7 +1242,7 @@ try{
  if(fine){var rY=gsap.quickTo(tilt,'rotationY',{duration:.9,ease:'power3'}),rX=gsap.quickTo(tilt,'rotationX',{duration:.9,ease:'power3'});
   var H=document.querySelector('.hero');H.addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;rY(x*22);rX(-y*12)});
   H.addEventListener('pointerleave',function(){rY(0);rX(0)});}
- gsap.matchMedia().add('(min-width:901px)',function(){gsap.to(sw,{rotationY:34,y:-70,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.matchMedia().add('(min-width:901px)',function(){gsap.to(sw,{rotationY:24,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  gsap.to(shd,{scale:.6,autoAlpha:.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});});
 
  /* başlıklar: satır maskesi */
