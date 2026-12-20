@@ -373,14 +373,14 @@ section{scroll-margin-top:76px}
 @media (max-width:560px){.cl{grid-template-columns:minmax(0,1fr)}.cl-col{border-right:0;border-bottom:1px solid var(--rule)}}
 
 /* galeri */
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:170px;gap:8px}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:240px;gap:8px}
 .gal button{border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--navy-2);position:relative;grid-column:span 2}
 .gal button:nth-child(1){grid-column:span 4;grid-row:span 2}
-.gal button:nth-child(n+4){grid-column:span 3}
+.gal button:nth-child(n+2){grid-row:span 2}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
 .gal button:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font-weight:700;font-size:.82rem;padding:4px 10px}
-@media (max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.gal button,.gal button:nth-child(n+4){grid-column:span 1}.gal button:nth-child(1){grid-column:span 2}}
+@media (max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.gal button{grid-column:span 1}.gal button:nth-child(1){grid-column:span 2}}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(7,14,34,.95);display:none;place-items:center;padding:20px}
 .lb.open{display:grid}
 .lb img{max-height:82vh;max-width:min(1100px,100%)}
@@ -1015,7 +1015,7 @@ body{line-height:1.7}
 <datalist id="ilceler"><option>Kartal</option><option>Pendik</option><option>Maltepe</option><option>Tuzla</option><option>Kadıköy</option><option>Ataşehir</option><option>Üsküdar</option><option>Ümraniye</option><option>Sancaktepe</option><option>Sultanbeyli</option><option>Çekmeköy</option><option>Beykoz</option><option>Şile</option><option>Beşiktaş</option><option>Şişli</option><option>Kağıthane</option><option>Sarıyer</option><option>Bakırköy</option><option>Bahçelievler</option><option>Fatih</option><option>Eyüpsultan</option><option>Başakşehir</option><option>Esenyurt</option><option>Beylikdüzü</option><option>Küçükçekmece</option><option>Ankara</option><option>İzmir</option><option>Bursa</option><option>Antalya</option><option>Adana</option><option>Kocaeli</option><option>Konya</option><option>Van</option><option>Erzurum</option></datalist>
 
 <script>
-var WA='905387746750',IMG='https://doguskargo.com/img/';
+var WA='905387746750',IMG='/img/';
 function foto(f){return f.charAt(0)==='/'?f:IMG+f}
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function openWa(t){var w=window.open(wa(t),'_blank','noopener');if(!w)location.href=wa(t)}
@@ -1040,14 +1040,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList
 
 /* hizmet satırları */
 var SVC=[
- ['Evden eve nakliyat','Bireysel','Paketlemeden kuruluma tek ekip. Eşya yola çıkmadan sigortalanır.','/img/paketli-ev-esyasi.webp'],
- ['Askeri lojman taşıması','Lojman','Tayin tarihine ve lojman teslim gününe göre plan.','/img/paketli-ev-esyasi.webp'],
- ['Kamu kurumu taşıması','Kurum','Mesai sonrası çalışma, etiketli arşiv, yazılı teklif.','adana-banka-tasima.webp'],
- ['Şehirler arası','Bireysel','Başta İstanbul olmak üzere 81 ile aktarmasız.','/img/paketli-ev-esyasi.webp'],
- ['Asansörlü taşıma','Bireysel','18. kata kadar balkondan. İnşaat malzemesi için de kiralanır.','/img/asansorlu-tasima.webp'],
- ['Ofis ve büro','Kurum','Bilgisayar ve dosyalar etiketlenir, iş akışı durmaz.','/img/paketli-ofis-esyasi.webp'],
- ['Okul, hastane, banka','Kurum','Hassas cihaz ve belgeler ayrı paketlenir, kayıtla taşınır.','adana-hastane-tasima.webp'],
- ['Villa ve fabrika','Bireysel / Kurum','Geniş ekip, değerli eşya ve makineye ek koruma.','/img/villa-tasima.webp']
+ ['Evden eve nakliyat','Bireysel','Paketlemeden kuruluma tek ekip. Eşya yola çıkmadan sigortalanır.','/img/paketli-esya-yukleme.webp'],
+ ['Askeri lojman taşıması','Lojman','Tayin tarihine ve lojman teslim gününe göre plan.','/img/kamyon-yolda.webp'],
+ ['Kamu kurumu taşıması','Kurum','Mesai sonrası çalışma, etiketli arşiv, yazılı teklif.','/img/kamyon.webp'],
+ ['Şehirler arası','Bireysel','Başta İstanbul olmak üzere 81 ile aktarmasız.','/img/kamyon.webp'],
+ ['Asansörlü taşıma','Bireysel','18. kata kadar balkondan. İnşaat malzemesi için de kiralanır.','/img/dis-cephe-asansoru.webp'],
+ ['Ofis ve büro','Kurum','Bilgisayar ve dosyalar etiketlenir, iş akışı durmaz.','/img/arac-ici-yukleme.webp'],
+ ['Okul, hastane, banka','Kurum','Hassas cihaz ve belgeler ayrı paketlenir, kayıtla taşınır.','/img/arac-ici-yukleme.webp'],
+ ['Villa ve fabrika','Bireysel / Kurum','Geniş ekip, değerli eşya ve makineye ek koruma.','/img/kamyon-ustten.webp']
 ];
 (function(){var w=document.getElementById('svc');
 SVC.forEach(function(s){var a=document.createElement('a');a.className='svc-row';a.href=wa('Merhaba, "'+s[0]+'" için fiyat almak istiyorum.');a.target='_blank';a.rel='noopener';
@@ -1114,7 +1114,7 @@ function upd(){var n=w.querySelectorAll('input:checked').length,p=Math.round(n/t
 w.addEventListener('change',function(e){var c=e.target;st[c.dataset.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(err){}upd();});upd();})();
 
 (function(){var w=document.getElementById('routes');['Ankara','İzmir','Bursa','Antalya','Konya','Trabzon','Erzurum','Diyarbakır','Gaziantep','Van'].forEach(function(c){var a=document.createElement('a');a.href=wa('Merhaba, İstanbul - '+c+' arası taşınma için fiyat almak istiyorum.');a.target='_blank';a.rel='noopener';a.innerHTML='İstanbul → '+c+'<span>Fiyat sor</span>';w.appendChild(a);});})();
-(function(){var G=[['/img/paketli-ev-esyasi.webp','Evden eve nakliyat'],['/img/asansorlu-tasima.webp','Asansörlü taşıma'],['/img/paketli-ofis-esyasi.webp','Ofis taşıma'],['/img/villa-tasima.webp','Villa taşıma'],['adana-fabrika-tasima.webp','Fabrika taşıma'],['adana-fuar-tasima.webp','Fuar taşıma'],['adana-hastane-tasima.webp','Hastane taşıma']];
+(function(){var G=[['/img/kamyon.webp','Kendi aracımız'],['/img/dis-cephe-asansoru.webp','Asansörlü taşıma'],['/img/paketli-esya-yukleme.webp','Asansöre yükleme'],['/img/arac-ici-yukleme.webp','Araç içi'],['/img/kamyon-ustten.webp','Yükleme hazırlığı']];
 var w=document.getElementById('gal'),sec=document.getElementById('galeri'),lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap'),idx=0,ok=0,pending=G.length;
 function list(){return [].slice.call(w.querySelectorAll('button'))}
 function done(){pending--;if(pending===0&&ok===0){sec.style.display='none';document.querySelectorAll('a[href="#galeri"]').forEach(function(a){a.style.display='none'})}}
