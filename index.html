@@ -1040,13 +1040,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList
 
 /* hizmet satırları */
 var SVC=[
- ['Evden eve nakliyat','Bireysel','Paketlemeden kuruluma tek ekip. Eşya yola çıkmadan sigortalanır.','/img/paketli-esya-yukleme.webp'],
+ ['Evden eve nakliyat','Bireysel','Paketlemeden kuruluma tek ekip. Eşya yola çıkmadan sigortalanır.','/img/kolileme.webp'],
  ['Askeri lojman taşıması','Lojman','Tayin tarihine ve lojman teslim gününe göre plan.','/img/kamyon-yolda.webp'],
  ['Kamu kurumu taşıması','Kurum','Mesai sonrası çalışma, etiketli arşiv, yazılı teklif.','/img/kamyon.webp'],
  ['Şehirler arası','Bireysel','Başta İstanbul olmak üzere 81 ile aktarmasız.','/img/kamyon.webp'],
  ['Asansörlü taşıma','Bireysel','18. kata kadar balkondan. İnşaat malzemesi için de kiralanır.','/img/dis-cephe-asansoru.webp'],
  ['Ofis ve büro','Kurum','Bilgisayar ve dosyalar etiketlenir, iş akışı durmaz.','/img/arac-ici-yukleme.webp'],
- ['Okul, hastane, banka','Kurum','Hassas cihaz ve belgeler ayrı paketlenir, kayıtla taşınır.','/img/arac-ici-yukleme.webp'],
+ ['Okul, hastane, banka','Kurum','Hassas cihaz ve belgeler ayrı paketlenir, kayıtla taşınır.','/img/paketli-esya-yukleme.webp'],
  ['Villa ve fabrika','Bireysel / Kurum','Geniş ekip, değerli eşya ve makineye ek koruma.','/img/asansor-ve-arac.webp']
 ];
 (function(){var w=document.getElementById('svc');
@@ -1114,7 +1114,7 @@ function upd(){var n=w.querySelectorAll('input:checked').length,p=Math.round(n/t
 w.addEventListener('change',function(e){var c=e.target;st[c.dataset.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(err){}upd();});upd();})();
 
 (function(){var w=document.getElementById('routes');['Ankara','İzmir','Bursa','Antalya','Konya','Trabzon','Erzurum','Diyarbakır','Gaziantep','Van'].forEach(function(c){var a=document.createElement('a');a.href=wa('Merhaba, İstanbul - '+c+' arası taşınma için fiyat almak istiyorum.');a.target='_blank';a.rel='noopener';a.innerHTML='İstanbul → '+c+'<span>Fiyat sor</span>';w.appendChild(a);});})();
-(function(){var G=[['/img/kamyon.webp','Kendi aracımız'],['/img/dis-cephe-asansoru.webp','Dış cephe asansörü'],['/img/asansor-ve-arac.webp','Asansörlü taşıma'],['/img/arac-ici-yukleme.webp','Araç içi'],['/img/kamyon-yolda.webp','Aracımız yolda'],['/img/paketli-esya-yukleme.webp','Asansöre yükleme']];
+(function(){var G=[['/img/kamyon.webp','Kendi aracımız'],['/img/kolileme.webp','Kolileme ve paketleme'],['/img/dis-cephe-asansoru.webp','Dış cephe asansörü'],['/img/asansor-ve-arac.webp','Asansörlü taşıma'],['/img/arac-ici-yukleme.webp','Araç içi'],['/img/kamyon-yolda.webp','Aracımız yolda'],['/img/paketli-esya-yukleme.webp','Asansöre yükleme']];
 var w=document.getElementById('gal'),sec=document.getElementById('galeri'),lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap'),idx=0,ok=0,pending=G.length;
 function list(){return [].slice.call(w.querySelectorAll('button'))}
 function done(){pending--;if(pending===0&&ok===0){sec.style.display='none';document.querySelectorAll('a[href="#galeri"]').forEach(function(a){a.style.display='none'})}}
