@@ -373,14 +373,14 @@ section{scroll-margin-top:76px}
 @media (max-width:560px){.cl{grid-template-columns:minmax(0,1fr)}.cl-col{border-right:0;border-bottom:1px solid var(--rule)}}
 
 /* galeri */
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:240px;gap:8px}
-.gal button{border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--navy-2);position:relative;grid-column:span 2}
-.gal button{grid-row:span 2}
-.gal button:nth-child(odd){grid-column:span 4}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal button{border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--navy-2);position:relative;aspect-ratio:4/3;border-radius:6px}
+.gal button.wide{grid-column:span 2;aspect-ratio:auto}
+.gal button.wide img{position:absolute;inset:0}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform .6s var(--ease-out)}
 .gal button:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(--ink);font-weight:700;font-size:.82rem;padding:4px 10px}
-@media (max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}.gal{grid-auto-flow:dense}.gal button{grid-column:span 1}.gal button:nth-child(odd){grid-column:span 2}}
+@media (max-width:800px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal button.wide{aspect-ratio:2/1}.gal figcaption{font-size:.7rem;padding:3px 8px}}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(7,14,34,.95);display:none;place-items:center;padding:20px}
 .lb.open{display:grid}
 .lb img{max-height:82vh;max-width:min(1100px,100%)}
@@ -1114,11 +1114,11 @@ function upd(){var n=w.querySelectorAll('input:checked').length,p=Math.round(n/t
 w.addEventListener('change',function(e){var c=e.target;st[c.dataset.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(err){}upd();});upd();})();
 
 (function(){var w=document.getElementById('routes');['Ankara','İzmir','Bursa','Antalya','Konya','Trabzon','Erzurum','Diyarbakır','Gaziantep','Van'].forEach(function(c){var a=document.createElement('a');a.href=wa('Merhaba, İstanbul - '+c+' arası taşınma için fiyat almak istiyorum.');a.target='_blank';a.rel='noopener';a.innerHTML='İstanbul → '+c+'<span>Fiyat sor</span>';w.appendChild(a);});})();
-(function(){var G=[['/img/kamyon.webp','Kendi aracımız'],['/img/kolileme.webp','Kolileme ve paketleme'],['/img/dis-cephe-asansoru.webp','Dış cephe asansörü'],['/img/asansor-ve-arac.webp','Asansörlü taşıma'],['/img/arac-ici-yukleme.webp','Araç içi'],['/img/kamyon-yolda.webp','Aracımız yolda'],['/img/paketli-esya-yukleme.webp','Asansöre yükleme']];
+(function(){var G=[['/img/kamyon-yolda.webp','Aracımız yolda','50% 55%',1],['/img/kolileme.webp','Kolileme ve paketleme','50% 50%'],['/img/kamyon.webp','Kendi aracımız','50% 50%'],['/img/dis-cephe-asansoru.webp','Dış cephe asansörü','50% 92%'],['/img/asansor-ve-arac.webp','Asansörlü taşıma','50% 50%'],['/img/arac-ici-yukleme.webp','Araç içi','50% 55%'],['/img/paketli-esya-yukleme.webp','Asansöre yükleme','50% 55%']];
 var w=document.getElementById('gal'),sec=document.getElementById('galeri'),lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap'),idx=0,ok=0,pending=G.length;
 function list(){return [].slice.call(w.querySelectorAll('button'))}
 function done(){pending--;if(pending===0&&ok===0){sec.style.display='none';document.querySelectorAll('a[href="#galeri"]').forEach(function(a){a.style.display='none'})}}
-G.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('data-clip','');b.setAttribute('aria-label',g[1]+' fotoğrafını büyüt');
+G.forEach(function(g){var b=document.createElement('button');b.type='button';b.setAttribute('data-clip','');if(g[3])b.className='wide';b.style.setProperty('--pos',g[2]);b.setAttribute('aria-label',g[1]+' fotoğrafını büyüt');
  var im=new Image();im.alt=g[1];im.loading='lazy';im.onload=function(){ok++;done()};im.onerror=function(){b.remove();done()};im.src=foto(g[0]);
  b.appendChild(im);var fc=document.createElement('figcaption');fc.textContent=g[1];b.appendChild(fc);w.appendChild(b);if(window._clipIn)window._clipIn(b);});
 function open(i){var L=list();if(!L.length)return;idx=(i+L.length)%L.length;var im=L[idx].querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=im.alt;lb.classList.add('open');document.getElementById('lbX').focus();}
